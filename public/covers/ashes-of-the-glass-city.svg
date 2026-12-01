@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<rect width="400" height="600" fill="#2f2a4a"/>
+<rect x="18" y="18" width="364" height="564" fill="none" stroke="#8fb8b2" stroke-width="2"/>
+<text x="200" y="90" font-size="40" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">Ashes of the</text>
+<text x="200" y="140" font-size="40" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">Glass City</text>
+<path d="M40 495l90-190 45 90 50-135 135 235z" fill="#8fb8b2"/>
+<text x="200" y="550" font-size="21" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">Imogen Vale</text>
+</svg>

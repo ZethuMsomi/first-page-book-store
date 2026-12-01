@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<rect width="400" height="600" fill="#e9ddc8"/>
+<rect x="18" y="18" width="364" height="564" fill="none" stroke="#a8563f" stroke-width="2"/>
+<text x="200" y="90" font-size="40" text-anchor="middle" fill="#294638" font-family="Georgia, 'Times New Roman', serif">Letters from</text>
+<text x="200" y="140" font-size="40" text-anchor="middle" fill="#294638" font-family="Georgia, 'Times New Roman', serif">the Fig Tree</text>
+<path d="M200 480C90 430 105 320 200 270c95 50 110 160 0 210z" fill="#a8563f"/><path d="M200 300v205" stroke="#a8563f" stroke-width="5"/>
+<text x="200" y="550" font-size="21" text-anchor="middle" fill="#294638" font-family="Georgia, 'Times New Roman', serif">Amara Obi &amp; Lindiwe Dube</text>
+</svg>

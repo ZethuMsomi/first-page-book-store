@@ -1,27 +1,43 @@
 # First Page
 
-Every story starts somewhere. A frontend for a South African online bookstore.
+Every story starts somewhere. A portfolio bookstore for South African readers.
 
-## Requirements
+## Status
 
-Node.js 22.22 or newer.
-
-## Commands
-
-| Command | Purpose |
+| Part | State |
 |---|---|
-| `npm install` | Install dependencies (first time only) |
-| `npm run dev` | Start the development server |
-| `npm run typecheck` | Check TypeScript types |
-| `npm run build` | Type check and create a production build |
-| `npm run preview` | Serve the production build locally |
+| Storefront: home, catalogue, book details | Written; not yet run with real dependencies |
+| PostgreSQL schema | Tested on PostgreSQL 16 |
+| Cart, checkout, accounts, admin | Not started |
+| Spring Boot API, authentication | Not started |
 
-## Progress
+## Run the frontend
 
-- [ ] 1. Setup, design tokens and accessibility baseline (awaiting install test)
-- [ ] 2. Layout, navigation and footer
-- [ ] 3. Mock data, covers and service layer
-- [ ] 4. Homepage: hero and New Arrivals
-- [ ] 5. Homepage: collections, genres and editor's pick
-- [ ] 6. Search and newsletter
-- [ ] 7. Final checks
+Requires Node.js 22.22 or newer.
+
+```bash
+npm install
+npm test           # catalogue logic (needs no packages)
+npm run typecheck
+npm run build
+npm run dev
+```
+
+## Test the database schema
+
+Use an empty, disposable database, with a user allowed to create tables.
+
+```bash
+createdb firstpage_test
+psql -d firstpage_test -v ON_ERROR_STOP=1 -f backend/src/main/resources/db/migration/V1__create_schema.sql
+psql -d firstpage_test -f database/tests/schema_test.sql
+dropdb firstpage_test
+```
+
+## Regenerate mock data and covers
+
+`node scripts/generate-data.mjs`. All books, people and publishers are invented.
+
+## Documentation
+
+See `docs/`: requirements, architecture, database design, API, security and roadmap.

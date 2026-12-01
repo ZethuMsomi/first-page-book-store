@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<rect width="400" height="600" fill="#6d5a8c"/>
+<rect x="18" y="18" width="364" height="564" fill="none" stroke="#f1d9e0" stroke-width="2"/>
+<text x="200" y="90" font-size="40" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">When the</text>
+<text x="200" y="140" font-size="40" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">Jacarandas</text>
+<text x="200" y="190" font-size="40" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">Fall</text>
+<circle cx="200" cy="380" r="90" fill="#f1d9e0"/><circle cx="238" cy="352" r="78" fill="#6d5a8c"/>
+<text x="200" y="550" font-size="21" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">Lindiwe Dube</text>
+</svg>
