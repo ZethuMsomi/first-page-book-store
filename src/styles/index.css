@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/playfair-display';
+
+/*
+ * Design tokens.
+ * Each variable in @theme also creates utility classes.
+ * For example, --color-forest gives bg-forest, text-forest and border-forest.
+ */
+@theme {
+  /* Remove Tailwind's default palette so only brand colours can be used. */
+  --color-*: initial;
+  --color-ivory: #f8f5ef; /* page background */
+  --color-paper: #fffefb; /* cards and surfaces */
+  --color-forest: #294638; /* primary actions */
+  --color-burgundy: #783d48; /* accents */
+  --color-ink: #292823; /* main text */
+  --color-taupe: #a69b8c; /* decoration only: too faint for text */
+  --color-taupe-mid: #8a7f70; /* input borders */
+  --color-taupe-dark: #6b6256; /* secondary text */
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display Variable', Georgia, serif;
+
+  /* Nearly square corners. */
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --shadow-*: initial;
+  --shadow-soft: 0 1px 2px rgb(41 40 35 / 0.06), 0 8px 24px rgb(41 40 35 / 0.06);
+}
+
+/* Defaults for plain HTML elements. Utility classes can still override them. */
+@layer base {
+  :root {
+    /* Dark sections can override this so the focus ring stays visible. */
+    --focus-ring: var(--color-forest);
+  }
+
+  /*
+   * Set the ring colour in advance. Tailwind's transition-colors also animates
+   * outline-color, so without this the ring fades in from the text colour.
+   */
+  *,
+  ::before,
+  ::after {
+    outline-color: var(--focus-ring);
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* A clear ring for keyboard users. Mouse clicks on buttons do not show it. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Respect the "reduce motion" operating system setting.
+ * This sits outside any layer and uses !important so it beats utility classes.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
