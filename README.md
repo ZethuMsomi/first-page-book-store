@@ -1,43 +1,65 @@
-# First Page
+# First Page 📚
+### A little something for every reader.
 
-Every story starts somewhere. A portfolio bookstore for South African readers.
+**First Page** is a modern online bookstore concept designed for the South African market. It brings together fiction, non-fiction, academic books, children's literature and more in one digital shopping experience.
 
-## Status
+The project explores how an online bookstore can combine an enjoyable browsing experience with a clean, accessible and intuitive interface.
 
-| Part | State |
-|---|---|
-| Storefront: home, catalogue, book details | Written; not yet run with real dependencies |
-| PostgreSQL schema | Tested on PostgreSQL 16 |
-| Cart, checkout, accounts, admin | Not started |
-| Spring Boot API, authentication | Not started |
+## ✨ Project Overview
 
-## Run the frontend
+First Page aims to create a welcoming digital space where readers can discover books, explore different categories and experience the convenience of online shopping.
 
-Requires Node.js 22.22 or newer.
+The visual direction takes inspiration from modern editorial design, using elegant typography, warm neutral colours and beautiful book imagery to create an inviting reading and shopping experience.
 
-```bash
-npm install
-npm test           # catalogue logic (needs no packages)
-npm run typecheck
-npm run build
-npm run dev
-```
+## 🛍️ Planned Features
 
-## Test the database schema
+- **Book Catalogue:** Browse a general bookstore collection, including fiction, non-fiction, academic books, children's books and more.
+- **Book Discovery:** Explore books through categories and product listings.
+- **Shopping Experience:** A simulated online shopping experience.
+- **Delivery Options:** Select from different simulated delivery options.
+- **Simulated Payments:** Experience a checkout process without processing real payments.
+- **Responsive Design:** An interface designed to work across desktop, tablet and mobile devices.
 
-Use an empty, disposable database, with a user allowed to create tables.
+## 🎨 Design Direction
 
-```bash
-createdb firstpage_test
-psql -d firstpage_test -v ON_ERROR_STOP=1 -f backend/src/main/resources/db/migration/V1__create_schema.sql
-psql -d firstpage_test -f database/tests/schema_test.sql
-dropdb firstpage_test
-```
+First Page follows a modern editorial visual identity.
 
-## Regenerate mock data and covers
+The design focuses on:
 
-`node scripts/generate-data.mjs`. All books, people and publishers are invented.
+- Elegant and readable typography.
+- Warm, neutral colour palettes.
+- Beautiful book imagery.
+- Clean layouts and intuitive navigation.
+- A calm, welcoming atmosphere inspired by the experience of browsing a bookstore.
 
-## Documentation
+## 🛠️ Technologies
 
-See `docs/`: requirements, architecture, database design, API, security and roadmap.
+The technology stack and implementation details will be documented as development progresses.
+
+## 🚧 Project Status
+
+**In Development**
+
+First Page is an ongoing project focused on building and refining a complete online bookstore experience.
+
+## 🎯 Project Goals
+
+Through this project, I aim to explore:
+
+- Front-end web development.
+- Building interactive user interfaces.
+- E-commerce user experience and design.
+- Shopping cart and checkout workflows.
+- Responsive web design.
+- Creating practical digital products around a defined concept.
+
+## 👩🏽‍💻 Developer
+
+**Zethu Sanelisiwe Msomi**
+
+- GitHub: [ZethuMsomi](https://github.com/ZethuMsomi)
+- LinkedIn: [Zethu Sanelisiwe Msomi](https://www.linkedin.com/in/zethu-sanelisiwe-msomi-740935163/)
+
+---
+
+*Every great reading journey starts with a first page.*
