@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import type { Book } from '../../types/book'
-import { formatPrice, stockLabel } from '../../utils/format'
+import { formatAuthors, formatPrice, stockLabel } from '../../utils/format'
 import BookCover from './BookCover'
 
 export default function BookCard({ book }: { book: Book }) {
@@ -15,7 +15,7 @@ export default function BookCard({ book }: { book: Book }) {
           {book.title}
         </Link>
       </h3>
-      <p className="text-sm text-taupe-dark">{book.authors.join(' & ')}</p>
+      <p className="text-sm text-taupe-dark">{formatAuthors(book.authors)}</p>
       <p className="mt-1 font-semibold">{formatPrice(book.priceCents)}</p>
       <p className={`text-sm ${book.stock > 5 ? 'text-forest' : 'text-burgundy'}`}>
         {stockLabel(book.stock)}

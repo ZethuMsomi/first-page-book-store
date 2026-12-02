@@ -30,7 +30,7 @@ export default function Footer() {
         </div>
       </div>
       <p className={`${container} mt-10 text-sm`}>
-        A portfolio demonstration. Books, authors and publishers are invented; nothing is for sale.
+        A portfolio demonstration. Prices and availability are simulated; nothing is for sale.
       </p>
     </footer>
   )

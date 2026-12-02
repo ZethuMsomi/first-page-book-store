@@ -2,12 +2,15 @@ import { useCallback } from 'react'
 import { Link, useParams } from 'react-router'
 import BookCover from '../../components/books/BookCover'
 import BookShelf from '../../components/books/BookShelf'
+import AddToCart from '../../components/cart/AddToCart'
 import { LoadError, Loading } from '../../components/common/StatusMessage'
 import { container, textLink } from '../../components/common/styles'
 import { useAsync } from '../../hooks/useAsync'
 import { getBookDetails } from '../../services/bookService'
-import { formatDate, formatPrice, stockLabel } from '../../utils/format'
+import { formatAuthors, formatPrice, stockLabel } from '../../utils/format'
 import NotFoundPage from '../NotFoundPage'
+
+const row = 'grid gap-1 py-3 sm:grid-cols-[10rem_1fr]'
 
 export default function BookDetailsPage() {
   const { bookId = '' } = useParams()
@@ -19,11 +22,6 @@ export default function BookDetailsPage() {
   if (!state.data) return <NotFoundPage />
 
   const { book, categories, related } = state.data
-  const facts = [
-    ['ISBN (demo)', book.isbn],
-    ['Publisher', book.publisher],
-    ['Publication date', formatDate(book.publishedOn)],
-  ]
 
   return (
     <>
@@ -37,28 +35,31 @@ export default function BookDetailsPage() {
         <div>
           <Link to="/books" className={textLink}>Back to all books</Link>
           <h1 className="mt-2 text-4xl sm:text-5xl">{book.title}</h1>
-          <p className="mt-3 text-lg text-taupe-dark">by {book.authors.join(' & ')}</p>
+          <p className="mt-3 text-lg text-taupe-dark">by {formatAuthors(book.authors)}</p>
           <p className="mt-6 text-3xl font-semibold">{formatPrice(book.priceCents)}</p>
           <p className={book.stock > 5 ? 'text-forest' : 'text-burgundy'}>{stockLabel(book.stock)}</p>
-          <p className="mt-4 border-l-4 border-taupe pl-4 text-sm">Online ordering is not available yet.</p>
+          <p className="text-sm text-taupe-dark">Simulated price and availability.</p>
+          <AddToCart book={book} />
           <h2 className="mt-8 text-2xl">About this book</h2>
           {/* Rendered as text. React escapes it, so markup cannot execute. */}
           <p className="mt-3 max-w-prose">{book.description}</p>
           <h2 className="mt-8 text-2xl">Details</h2>
           <dl className="mt-3 divide-y divide-taupe border-y border-taupe">
-            {facts.map(([term, value]) => (
-              <div key={term} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
-                <dt className="text-sm text-taupe-dark">{term}</dt>
-                <dd>{value}</dd>
+            <div className={row}>
+              <dt className="text-sm text-taupe-dark">{book.authors.length > 1 ? 'Authors' : 'Author'}</dt>
+              <dd>{book.authors.join(', ')}</dd>
+            </div>
+            {book.series && (
+              <div className={row}>
+                <dt className="text-sm text-taupe-dark">Series</dt>
+                <dd>{book.series.name}, book {book.series.number}</dd>
               </div>
-            ))}
-            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+            )}
+            <div className={row}>
               <dt className="text-sm text-taupe-dark">Categories</dt>
               <dd className="flex flex-wrap gap-x-4">
                 {categories.map((category) => (
-                  <Link key={category.id} to={`/books?category=${category.id}`} className={textLink}>
-                    {category.name}
-                  </Link>
+                  <Link key={category.id} to={`/books?category=${category.id}`} className={textLink}>{category.name}</Link>
                 ))}
               </dd>
             </div>

@@ -4,23 +4,31 @@ export interface Category {
   blurb: string
 }
 
+export interface Series {
+  name: string
+  /** Position in the series, e.g. 1 for the first book. */
+  number: number
+}
+
 export interface Book {
   id: string
   title: string
   authors: string[]
   description: string
-  openingLine: string
-  isbn: string
-  publisher: string
-  /** ISO date, e.g. "2026-03-14". */
-  publishedOn: string
   categoryIds: string[]
-  /** Money is stored in whole cents to avoid rounding errors. */
+  /** Simulated price. Money is stored in whole cents to avoid rounding errors. */
   priceCents: number
+  /** Simulated stock level. */
   stock: number
   /** Demo ranking: a higher number means more popular. */
   popularity: number
   featured: boolean
+  /** Shown in the "BookTok favourites" section. */
+  trending: boolean
+  /** Simulated date the book was added to the shop (used for "newest"). */
+  addedOn: string
+  series?: Series
+  /** Local file, downloaded by `npm run covers`. A placeholder shows if it is missing. */
   coverUrl: string
 }
 
@@ -39,6 +47,7 @@ export interface BookQuery {
   author: string
   minCents: number | null
   maxCents: number | null
+  trending: boolean
   sort: SortOption
   page: number
 }

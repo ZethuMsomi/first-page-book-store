@@ -5,7 +5,7 @@
 | 1 | Inspect and verify setup | Partly: dependencies never installed here |
 | 2 | Storefront layout and homepage | Written, needs verification with real dependencies |
 | 3 | Catalogue and book details | Written, same |
-| 4 | Cart and checkout interface | Next |
+| 4 | Cart and checkout interface | Done; needs real-dependency verification |
 | 5 | Spring Boot setup | Blocked here: no access to Maven Central |
 | 6 | Database and migrations | V1 tested with psql; Flyway and seed data pending |
 | 7 | Authentication and authorisation | Planned |

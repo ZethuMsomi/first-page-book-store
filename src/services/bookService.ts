@@ -9,16 +9,23 @@ export interface HomeData {
   featured: Book[]
   newArrivals: Book[]
   popular: Book[]
+  trending: Book[]
   categories: Category[]
 }
 
 export async function getHomeData(): Promise<HomeData> {
   return {
     featured: books.filter((book) => book.featured).slice(0, 4),
-    newArrivals: [...books].sort((a, b) => b.publishedOn.localeCompare(a.publishedOn)).slice(0, 4),
+    newArrivals: [...books].sort((a, b) => b.addedOn.localeCompare(a.addedOn)).slice(0, 4),
     popular: [...books].sort((a, b) => b.popularity - a.popularity).slice(0, 4),
+    trending: books.filter((book) => book.trending).sort((a, b) => b.popularity - a.popularity).slice(0, 4),
     categories,
   }
+}
+
+/** Used by the cart and checkout. Unknown ids are simply left out. */
+export async function getBooksByIds(ids: string[]): Promise<Book[]> {
+  return books.filter((book) => ids.includes(book.id))
 }
 
 export async function searchBooks(query: BookQuery): Promise<Page<Book>> {

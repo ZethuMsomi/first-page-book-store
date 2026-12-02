@@ -15,7 +15,7 @@ export default function HomePage() {
   if (state.status === 'loading') return <Loading />
   if (state.status === 'error') return <LoadError onRetry={state.retry} />
 
-  const { featured, newArrivals, popular, categories } = state.data
+  const { featured, newArrivals, popular, trending, categories } = state.data
   const pick = featured[1] ?? featured[0]
 
   return (
@@ -24,6 +24,7 @@ export default function HomePage() {
       <Hero books={featured} />
       <BookShelf title="Featured books" books={featured} />
       <BookShelf title="New arrivals" books={newArrivals} viewAllTo="/books?sort=newest" />
+      <BookShelf title="BookTok favourites" books={trending} viewAllTo="/books?trending=1" />
       <Collections />
       <BookShelf title="Popular books" books={popular} viewAllTo="/books" />
       <section aria-labelledby="genres-heading" className={`${container} mt-20`}>

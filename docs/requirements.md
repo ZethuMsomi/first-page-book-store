@@ -8,9 +8,9 @@ Status: **Done** (written, see testing notes in security.md and roadmap), **Plan
 | Storefront | Newsletter form (demo, stores nothing) | Done |
 | Catalogue | Search, category/author/price filters, sorting, pagination, stock | Done |
 | Details | Book information and related books | Done |
-| Details | Quantity selection and add to cart | Planned |
-| Cart | Add, update, remove; server-calculated totals | Planned |
-| Checkout | Address, delivery, review, simulated payment outcomes, order reference | Planned |
+| Details | Quantity selection and add to cart | Done |
+| Cart | Add, update, remove, persisted in localStorage (totals calculated in the browser until the API exists) | Done |
+| Checkout | Details, delivery options, review, simulated payment outcomes, order reference, confirmation | Done |
 | Accounts | Registration, login/logout, profile, addresses, orders | Planned |
 | Admin | Statistics, books, categories, authors, inventory, orders | Planned |
 

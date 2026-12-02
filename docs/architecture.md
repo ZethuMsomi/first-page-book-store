@@ -41,3 +41,11 @@ same shapes, or the service maps them.
 Packages: `controller`, `service`, `repository`, `entity`, `dto`, `security`, `config`.
 Controllers validate request DTOs, services hold business rules and transactions,
 repositories use Spring Data JPA. Entities are never returned or bound directly.
+
+## Cart and checkout (frontend)
+
+`utils/cart.ts` (pure reducer and stored-cart validation) -> `context/CartContext.tsx` (state, saved to
+localStorage as book ids and quantities only) -> `hooks/useCartLines.ts` (adds book details from the
+service) -> `CartPage` and `CheckoutPage`. Totals come from `utils/order.ts`. A placed order summary
+(no address, phone or email) is kept in sessionStorage for the confirmation page, and the cart is cleared.
+When the API exists, the server must recalculate prices and totals; the browser values are display only.

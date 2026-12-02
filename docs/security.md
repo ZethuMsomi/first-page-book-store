@@ -17,6 +17,9 @@ mass assignment, price and quantity manipulation, overselling, and exposure of p
 | Privacy | Newsletter sends and stores nothing; fonts are self-hosted |
 | Data integrity | Database constraints for stock, quantities, totals, payment state, uniqueness |
 | Secrets | None in the repository; `.env` ignored |
+| Cart storage | localStorage holds only book ids and quantities, validated on load |
+| Checkout privacy | Address, phone and email are never stored; only a first name and order lines in sessionStorage |
+| Headers | `public/_headers` for Cloudflare (CSP, frame-ancestors, nosniff) |
 
 ## Planned authentication and authorisation (not implemented)
 
@@ -48,7 +51,8 @@ Officer, and legal review. This document is not legal advice.
 
 | Test | Result | Note |
 |---|---|---|
-| 7 catalogue tests, including injection-like strings | Passed | In-memory search; says nothing about SQL injection |
+| 19 logic tests (catalogue, cart, totals, validation) | Passed | In-memory search; says nothing about SQL injection |
+| Cart and checkout flow in a browser, 15 scenarios | Passed | With a stand-in router, not the real libraries |
 | 12 database constraint checks on PostgreSQL 16 | Passed | |
 | Script payload in search URL renders as text | Passed | Local build with a stand-in router |
 | CSP blocks an injected inline script | Passed | Same policy, injected by the test build, not by Vite |

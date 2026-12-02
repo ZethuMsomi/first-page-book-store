@@ -14,3 +14,12 @@ export function stockLabel(stock: number): string {
   if (stock <= 5) return `Only ${stock} left`
   return 'In stock'
 }
+
+/** One author -> "A". Two -> "A & B". More -> "A and others". */
+export function formatAuthors(authors: string[]): string {
+  return authors.length <= 2 ? authors.join(' & ') : `${authors[0]} and others`
+}
+
+export function formatDelivery(cents: number): string {
+  return cents === 0 ? 'Free' : formatPrice(cents)
+}

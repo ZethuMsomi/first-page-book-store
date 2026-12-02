@@ -10,7 +10,7 @@ interface FiltersProps {
   onApply: (next: URLSearchParams) => void
 }
 
-const FIELDS = ['q', 'category', 'author', 'min', 'max', 'sort']
+const FIELDS = ['q', 'category', 'author', 'min', 'max', 'trending', 'sort']
 
 export default function Filters({ params, categories, authors, onApply }: FiltersProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -61,6 +61,10 @@ export default function Filters({ params, categories, authors, onApply }: Filter
           ))}
         </div>
       </fieldset>
+      <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
+        <input name="trending" type="checkbox" value="1" defaultChecked={params.get('trending') === '1'} className="size-5 accent-forest" />
+        BookTok favourites only
+      </label>
       <label className="grid gap-1 text-sm font-medium">
         Sort by
         <select name="sort" defaultValue={params.get('sort') ?? 'newest'} className={input}>

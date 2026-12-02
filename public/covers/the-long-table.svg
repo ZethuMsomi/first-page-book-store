@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
-<rect width="400" height="600" fill="#f1e6d6"/>
-<rect x="18" y="18" width="364" height="564" fill="none" stroke="#294638" stroke-width="2"/>
-<text x="200" y="90" font-size="40" text-anchor="middle" fill="#783d48" font-family="Georgia, 'Times New Roman', serif">The Long Table</text>
-<circle cx="200" cy="395" r="95" fill="#294638"/><path d="M0 420h400v180H0z" fill="#294638" opacity=".35"/>
-<text x="200" y="550" font-size="21" text-anchor="middle" fill="#783d48" font-family="Georgia, 'Times New Roman', serif">Farah Ismail</text>
-</svg>

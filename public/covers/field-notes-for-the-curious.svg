@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
-<rect width="400" height="600" fill="#c9d6cf"/>
-<rect x="18" y="18" width="364" height="564" fill="none" stroke="#783d48" stroke-width="2"/>
-<text x="200" y="90" font-size="40" text-anchor="middle" fill="#294638" font-family="Georgia, 'Times New Roman', serif">Field Notes</text>
-<text x="200" y="140" font-size="40" text-anchor="middle" fill="#294638" font-family="Georgia, 'Times New Roman', serif">for the</text>
-<text x="200" y="190" font-size="40" text-anchor="middle" fill="#294638" font-family="Georgia, 'Times New Roman', serif">Curious</text>
-<path d="M200 480C90 430 105 320 200 270c95 50 110 160 0 210z" fill="#783d48"/><path d="M200 300v205" stroke="#783d48" stroke-width="5"/>
-<text x="200" y="550" font-size="21" text-anchor="middle" fill="#294638" font-family="Georgia, 'Times New Roman', serif">Priya Pillay</text>
-</svg>

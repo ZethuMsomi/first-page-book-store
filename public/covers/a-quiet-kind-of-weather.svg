@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
-<rect width="400" height="600" fill="#35505c"/>
-<rect x="18" y="18" width="364" height="564" fill="none" stroke="#c9d6cf" stroke-width="2"/>
-<text x="200" y="90" font-size="40" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">A Quiet Kind</text>
-<text x="200" y="140" font-size="40" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">of Weather</text>
-<path d="M-20 330q55-34 110 0t110 0t110 0t110 0" fill="none" stroke="#c9d6cf" stroke-width="7"/><path d="M-20 364q55-34 110 0t110 0t110 0t110 0" fill="none" stroke="#c9d6cf" stroke-width="7"/><path d="M-20 398q55-34 110 0t110 0t110 0t110 0" fill="none" stroke="#c9d6cf" stroke-width="7"/><path d="M-20 432q55-34 110 0t110 0t110 0t110 0" fill="none" stroke="#c9d6cf" stroke-width="7"/><path d="M-20 466q55-34 110 0t110 0t110 0t110 0" fill="none" stroke="#c9d6cf" stroke-width="7"/>
-<text x="200" y="550" font-size="21" text-anchor="middle" fill="#fffefb" font-family="Georgia, 'Times New Roman', serif">Thomas Adair</text>
-</svg>

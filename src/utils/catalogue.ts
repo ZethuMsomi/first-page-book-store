@@ -20,13 +20,14 @@ export function parseQuery(params: URLSearchParams): BookQuery {
     author: params.get('author') ?? '',
     minCents: randToCents(params.get('min')),
     maxCents: randToCents(params.get('max')),
+    trending: params.get('trending') === '1',
     sort: SORTS.find((option) => option === params.get('sort')) ?? 'newest',
     page: Number.isInteger(page) && page > 0 ? page : 1,
   }
 }
 
 const comparators: Record<SortOption, (a: Book, b: Book) => number> = {
-  newest: (a, b) => b.publishedOn.localeCompare(a.publishedOn),
+  newest: (a, b) => b.addedOn.localeCompare(a.addedOn),
   title: (a, b) => a.title.localeCompare(b.title),
   'price-asc': (a, b) => a.priceCents - b.priceCents,
   'price-desc': (a, b) => b.priceCents - a.priceCents,
@@ -38,8 +39,9 @@ export function queryBooks(all: Book[], query: BookQuery): Page<Book> {
   const matches = all
     .filter(
       (book) =>
-        (!term || [book.title, ...book.authors].some((text) => text.toLowerCase().includes(term))) &&
+        (!term || [book.title, ...book.authors, book.series?.name ?? ''].some((text) => text.toLowerCase().includes(term))) &&
         (!query.categoryId || book.categoryIds.includes(query.categoryId)) &&
+        (!query.trending || book.trending) &&
         (!query.author || book.authors.includes(query.author)) &&
         (query.minCents === null || book.priceCents >= query.minCents) &&
         (query.maxCents === null || book.priceCents <= query.maxCents),

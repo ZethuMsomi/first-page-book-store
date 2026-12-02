@@ -7,7 +7,7 @@ export default function AboutPage() {
         First Page is a demonstration bookstore for South African readers, built as a software
         engineering portfolio project.
       </p>
-      <p className="mt-3">All books, authors, publishers and prices shown are invented.</p>
+      <p className="mt-3">The books are real, but prices and availability are simulated and nothing is for sale. Cover images come from Open Library and belong to their publishers.</p>
     </PageHeading>
   )
 }
